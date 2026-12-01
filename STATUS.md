@@ -117,6 +117,11 @@ convention.
 
 ## Known errata
 
+The frozen `0.2.0` two-sided sign test can overflow for large balanced samples or return zero for
+a representable positive tail. The repository-only [sign test v2](analysis/sign_test_v2.py)
+preserves the count and float return types and rounds the exact two-sided probability once.
+Historical results retain their original implementation and provenance.
+
 The frozen identity-domain v1 module docstring overstates what hash equality establishes. The
 versioned interpretation correction is recorded in [ERRATA.md](ERRATA.md); frozen v1 bytes and the
 conformance vector are unchanged.
