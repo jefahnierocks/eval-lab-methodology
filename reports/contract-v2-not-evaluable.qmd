@@ -18,16 +18,17 @@ execute:
 Preventing incomplete evaluations from producing unsupported conclusions
 
 **What is this?**
-A prototype verifier that recomputes an evaluation's published result from its frozen evidence
-bytes and refuses when the evidence is mutated, mismatched, or missing a required prerequisite.
+A prototype verifier that checks an evaluation's frozen evidence and compares the published
+result with its own recomputation.
 
 **What is it for?**
 It prevents an incomplete study from being mistaken for a valid model result.
 
 **How is it used?**
-The verifier checks whether the statistical method, replication requirements, and minimum useful
-improvement have been defined. If any required element is missing, it returns `NOT_EVALUABLE` —
-no scientific conclusion can be drawn — and issues no model recommendation.
+The synthetic record documents that approval is still pending for the statistical method,
+replication requirements, and minimum useful improvement. The verifier accepts that record and
+reports `NOT_EVALUABLE`. If the registration is missing or a reported result disagrees with
+recomputation, verification fails before a report can be issued.
 
 **Why does it matter?**
 A trustworthy evaluation system must know when not to decide. This behavior helps model-testing
@@ -43,7 +44,7 @@ not measure a real model.
 - **Status:** Prototype
 - **Evidence:** Synthetic
 - **Decision:** `NOT_EVALUABLE` — no scientific conclusion permitted
-- **Demonstrates:** Independent evaluation reporting that refuses to report a result rather than guess when the evidence is insufficient
+- **Demonstrates:** A verified report can explain why the available evidence supports no model recommendation
 - **Does not demonstrate:** Performance of any real model
 - **Relevant to:** Model testing, challenger evaluation, and model-risk review
 
@@ -57,7 +58,7 @@ study design is incomplete, instead of manufacturing a pass-or-fail result.
 A draft evidence contract (v2, `2.0.0-draft.1`) that binds a complete
 synthetic evaluation record — registration, schedule, attempts, observations, analysis, decision,
 and report — together with a separate verifier that recomputes the published result from the
-frozen evidence bytes and refuses on any mutation, mismatch, or missing prerequisite.
+frozen evidence bytes and checks that the registration, observations, and reported decision agree.
 
 ## What this demonstrates
 
