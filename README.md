@@ -1,47 +1,18 @@
-# Agentic-Coding Evaluation Lab — Methodology
+# Agentic-Coding Evaluation Lab
 
-<!-- project-card: agentic-coding-evaluation-lab -->
-### Agentic-Coding Evaluation Lab
+How do you tell whether a change to a coding agent is really an improvement? A new
+model can look better after one good demo, or after a test run that was broken in a
+way nobody noticed. This project is working out how to make that decision from
+evidence, and has code that refuses to decide when the evidence isn't good enough.
 
-Evidence-based evaluation for models and coding-agent configurations
+**[Read it as a website](https://jefahnierocks.github.io/eval-lab-methodology/)**, or
+start with [the refusal example](reports/contract-v2-not-evaluable.qmd). There, a
+separate program checks a finished report against its records and concludes that no
+decision can be made from them.
 
-**What is this?**
-A model-evaluation framework for deciding whether a candidate model or coding-agent configuration
-should replace the current default.
-
-**What is it for?**
-It replaces informal model selection with a repeatable, evidence-backed decision. The framework
-tests reliability and task performance while checking that the comparison itself is valid.
-
-**How is it used?**
-A team evaluates the current and candidate systems on the same task set. The framework records the
-raw outcomes, checks that the runs are comparable, applies predefined decision criteria, and
-recommends either changing the default, retaining it, or withholding judgment when the evidence is
-insufficient. That is the workflow this repository implements and demonstrates; its current
-demonstrations use synthetic and representative data.
-
-**Why does it matter?**
-It helps prevent incomplete experiments, infrastructure problems, or attractive headline scores
-from driving production model changes. It also produces a reproducible record that engineering,
-safety, and model-risk reviewers can inspect.
-
-**Evidence and status**
-Published methodology and tested statistical and reporting code. Synthetic, representative, and
-historical live evidence are kept strictly distinct. There is currently
-no defensible powered real-model result and no promotion recommendation.
-
-[Explore the methodology, worked examples, and evidence →](https://jefahnierocks.github.io/eval-lab-methodology/)
-<!-- /project-card -->
-
-- **Status:** Prototype — public methodology and verification code; repository-versioned, with no distributed release
-- **Evidence:** Synthetic and representative examples, plus one confounded historical smoke summary — no scientifically sound real-model comparison
-- **Decision:** No promotion recommendation — the draft evidence contract recomputes `NOT_EVALUABLE`, meaning no scientific conclusion can be drawn from its evidence
-- **Demonstrates:** Independent evaluation reporting that refuses to report a result rather than guess when the evidence is insufficient, on synthetic evidence
-- **Does not demonstrate:** Performance of any real model
-- **Relevant to:** Model testing, challenger evaluation, and model-risk review
-
-This repository is a methodology and verification project; it is not an operational benchmark,
-model leaderboard, or deployment service.
+**Where it stands:** a working prototype that uses made-up example data. There is
+currently no defensible powered real-model result, so nothing here says that one model
+is better than another.
 
 ## What I built
 
